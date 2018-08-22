@@ -1,0 +1,73 @@
+`LXI H,00h
+MOV B,M
+OUTERLOOP: LXI H,00h
+	LXI D,01h
+	DCR b
+	JZ EXIT
+	MOV C,B
+		INNERLOOP: INX H
+		MOV A,M
+		INX H
+		CMP M
+		JC NEXT
+			SWAP:	PUSH B
+				MOV B,M
+				XCHG
+				MOV C,M
+				MOV M,B
+				XCHG
+				MOV M,C
+				POP B
+
+			NEXT:	DCX H
+				         INX D
+				         DCR C
+			JNZ INNERLOOP
+			JMP OUTERLOOP
+
+EXIT: HLT`
+
+
+
+`
+LXI H,000h
+MOV D,M
+XCHG
+SPHL
+LOOP1: LXI H,000h
+MOV B,M
+INX H
+MOV A,M
+LXI D,0001h
+DCR B
+		LOOP: INX H
+		MOV C,M
+		CMP C
+		JNC SWAP
+		MOV A,C
+		INX D
+		DCR B
+		JNZ LOOP
+		DCX SP
+		JMP LOOP2
+			SWAP: DCX H
+			INX D
+			XCHG
+			MOV M,A
+			XCHG
+			MOV M,C
+			INX H
+			DCR B
+			JNZ LOOP
+			DCX SP
+			JMP LOOP2
+LOOP2: LXI H,000h
+DAD SP
+XCHG
+MOV A,D
+DCR A
+INR A
+JNZ LOOP1
+HLT
+
+			`
